@@ -1,19 +1,19 @@
 <?php
-include('../Crud-basics/config/config.php');
-
+include('config/config.php');
+ 
 $dsn = "mysql:host=$dbHost;dbname=$dbName;charset=UTF8";
 $pdo = new PDO($dsn, $dbUser, $dbPass);
-
+ 
 $sql = "DELETE FROM rollercoaster WHERE Id = :id";
-
+ 
 $statement = $pdo->prepare($sql);
 $statement->bindParam(':id', $_GET['id'], PDO::PARAM_INT);
-
+ 
 if ($statement->execute()) {
     header("Refresh:3; url=index.php");
 }
 ?>
-
+ 
 <!doctype html>
 <html lang="en">
 <head>

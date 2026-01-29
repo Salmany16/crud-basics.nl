@@ -1,9 +1,9 @@
 <?php
-include('../Crud-basics/config/config.php');
-
+include('config/config.php');
+ 
 $dsn = "mysql:host=$dbHost;dbname=$dbName;charset=UTF8";
 $pdo = new PDO($dsn, $dbUser, $dbPass);
-
+ 
 $sql = "SELECT HAVE.Id
               ,HAVE.Rollercoaster
               ,HAVE.AmusementPark
@@ -13,12 +13,12 @@ $sql = "SELECT HAVE.Id
               ,DATE_FORMAT(HAVE.YearOfConstruction, '%d-%m-%Y') AS YOFC
         FROM rollercoaster AS HAVE
         ORDER BY HAVE.Height DESC";
-
+ 
 $statement = $pdo->prepare($sql);
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_OBJ);
 ?>
-
+ 
 <!doctype html>
 <html lang="en">
 <head>
@@ -35,7 +35,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
                 <h2><u>Hoogste achtbanen van Europa</u></h2>
             </div>
         </div>
-
+ 
         <div class="row justify-content-center my-3">
     <div class="col-10">
         <h5>
@@ -46,7 +46,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
         </h5>
     </div>
 </div>
-
+ 
         <div class="row justify-content-center mt-3">
             <div class="col-10">
                 <table class="table table-striped table-hover">
@@ -75,7 +75,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
         <i class="bi bi-pencil-square text-success"></i>
     </a>
 </td>
-
+ 
                                 <td>
                                     <a href="delete.php?id=<?= $rollercoaster->Id; ?>">
                                         <i class="bi bi-x-square text-danger"></i>

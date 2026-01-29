@@ -1,5 +1,5 @@
 <?php
 $dbHost = 'localhost';
-$dbName = 'rollercoaster';
+$dbName = 'rollercoaster_2509b';
 $dbUser = 'root';
 $dbPass = '';
